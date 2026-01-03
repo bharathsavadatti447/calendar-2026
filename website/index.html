@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>📅 Calendar 2026</h1>
+
+<div id="calendar" class="calendar"></div>
+
+<script>
+const year = 2026;
+const calendar = document.getElementById("calendar");
+const monthNames = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+
+monthNames.forEach((month, index) => {
+  const firstDay = new Date(year, index, 1).getDay();
+  const daysInMonth = new Date(year, index + 1, 0).getDate();
+
+  const monthDiv = document.createElement("div");
+  monthDiv.className = "month";
+  monthDiv.innerHTML = `<h2>${month}</h2><div class="days"></div>`;
+
+  const daysDiv = monthDiv.querySelector(".days");
+
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d => {
+    const span = document.createElement("span");
+    span.className = "day-name";
+    span.innerText = d;
+    daysDiv.appendChild(span);
+  });
+
+  for (let i = 0; i < firstDay; i++) {
+    daysDiv.appendChild(document.createElement("span"));
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = document.createElement("span");
+    date.innerText = d;
+    daysDiv.appendChild(date);
+  }
+
+  calendar.appendChild(monthDiv);
+});
+</script>
+
+</body>
+</html>
